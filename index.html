@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Order Pro</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Ionicons for some icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="header-content">
+                <h1>Laundry Order Pro</h1>
+                <p class="tagline">Mission Control for your Garment Care</p>
+            </div>
+            <nav>
+                <button onclick="showSection('dashboard')" id="nav-dashboard">Dashboard</button>
+                <button onclick="showSection('create')" id="nav-create">Create Order</button>
+                <button onclick="showSection('orders')" id="nav-orders">View Orders</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Orders</span>
+                        <h2 id="stat-total-orders">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Revenue</span>
+                        <h2 id="stat-total-revenue">$0</h2>
+                    </div>
+                </div>
+                <div class="status-summary">
+                    <h3>Orders by Status</h3>
+                    <div id="status-counts" class="status-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Create Order Section -->
+            <section id="section-create">
+                <div class="form-container">
+                    <h2>New Order</h2>
+                    <form id="create-order-form">
+                        <div class="form-group">
+                            <label for="customerName">Customer Name</label>
+                            <input type="text" id="customerName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="customerPhone" required placeholder="123-456-7890">
+                        </div>
+                        
+                        <div class="garments-section">
+                            <div class="section-header">
+                                <h3>Garments</h3>
+                                <button type="button" onclick="addGarmentRow()" class="btn-secondary">Add Garment</button>
+                            </div>
+                            <div id="garments-list">
+                                <!-- Garment rows will be added here -->
+                            </div>
+                        </div>
+
+                        <div class="total-preview">
+                            <span>Estimated Total:</span>
+                            <strong id="estimated-total">$0</strong>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Generate Order</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Orders List Section -->
+            <section id="section-orders">
+                <div class="list-header">
+                    <h2>Orders Explorer</h2>
+                    <div class="filters">
+                        <input type="text" id="filter-name" placeholder="Filter by Name" oninput="fetchOrders()">
+                        <select id="filter-status" onchange="fetchOrders()">
+                            <option value="">All Statuses</option>
+                            <option value="RECEIVED">RECEIVED</option>
+                            <option value="PROCESSING">PROCESSING</option>
+                            <option value="READY">READY</option>
+                            <option value="DELIVERED">DELIVERED</option>
+                        </select>
+                        <select id="filter-garment" onchange="fetchOrders()">
+                            <option value="">All Garments</option>
+                            <option value="Shirt">Shirt</option>
+                            <option value="Pants">Pants</option>
+                            <option value="Saree">Saree</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Details</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Delivery</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Laundry Order Pro. Modular System.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+</body>
+</html>
+
